@@ -1,0 +1,29 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Model / HuggingFace caches
+huggingface_cache/
+
+# Node / IDE / OS files
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Sync logs
+auto-sync.log
