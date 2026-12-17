@@ -7,7 +7,7 @@ from langchain.schema.runnable import RunnableSequence
 load_dotenv()
 
 prompt = PromptTemplate(
-    template = "write a joke about {topic}"
+    template = "write a joke about {topic}",
     input_variables = ['topic']
 )
 
