@@ -13,5 +13,11 @@ prompt1 = PromptTemplate(
 )
 
 prompt2 = PromptTemplate(
-    template='generate a linkedin post about {topic}'
+    template='generate a linkedin post about {topic}',
+    input_variables=['topic']
 )
+
+model = ChatOpenAi()
+
+parser = StrOutputParser()
+
