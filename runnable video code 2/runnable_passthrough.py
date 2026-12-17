@@ -9,4 +9,4 @@ load_dotenv()
 
 passathrough = RunnablePassthrough()
 
-print(passthrough.invoke)
+print(passthrough.invoke({'2'}))
