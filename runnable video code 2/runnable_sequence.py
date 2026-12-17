@@ -8,8 +8,7 @@ load_dotenv()
 
 prompt = PromptTemplate(
     template = "write a joke about {topic}"
-    
-
-
+    input_variables = ['topic']
 )
+
 
