@@ -31,8 +31,8 @@ prompt2 = PromptTemplate(
 joke_gen_chain = RunnableSequence(prompt1,model,parser) 
 
 parallel_chain = RunnableParallel({
-    'joke': Runnablepassthrough(),
-    'expaination': RunnableSequence(prompt2,model,parser)
+    'joke': RunnablePassthrough(),
+    'explanation': RunnableSequence(prompt2,model,parser)
 
 })
 
