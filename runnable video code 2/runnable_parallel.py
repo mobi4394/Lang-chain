@@ -21,3 +21,6 @@ model = ChatOpenAi()
 
 parser = StrOutputParser()
 
+parallel_chain = RunnableParallel({
+    'tweet': RunnableParallel(prompt1)
+})
