@@ -17,4 +17,4 @@ parser = StrOutputParser()
 
 chain = RunnableSequence(prompt,model,parser)
 
-print(chain.invoke('topic':'Ai'))
+print(chain.invoke({'topic':'Ai')})
