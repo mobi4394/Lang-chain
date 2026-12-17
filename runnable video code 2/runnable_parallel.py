@@ -26,3 +26,4 @@ parallel_chain = RunnableParallel({
     'linkedin' : RunnableParallel(prompt2,model,parser)
 })
 
+parallel_chain.invoke({'topic':'AI'})
