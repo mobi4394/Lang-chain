@@ -8,5 +8,10 @@ from langchain.schema.runnable import RunnableSequence, RunnableParallel
 load_dotenv()
 
 prompt1 = PromptTemplate(
-    template = 'generate a twet about'
+    template = 'generate a twet about {topic}',
+    input_variables=['topic']
+)
+
+prompt2 = PromptTemplate(
+    template='generate a linkedin post about {topic}'
 )
