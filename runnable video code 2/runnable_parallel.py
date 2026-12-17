@@ -7,4 +7,6 @@ from langchain.schema.runnable import RunnableSequence, RunnableParallel
 
 load_dotenv()
 
-prompt
+prompt1 = PromptTemplate(
+    template = 'generate a twet about'
+)
