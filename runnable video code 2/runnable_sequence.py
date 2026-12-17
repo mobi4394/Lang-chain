@@ -4,4 +4,12 @@ from langchain_core.output_parsers import StrOutputParser
 from dotenv import load_dotenv
 from langchain.schema.runnable import RunnableSequence
 
+load_dotenv()
+
+prompt = PromptTemplate(
+    template = "write a joke about {topic}"
+    
+
+
+)
 
