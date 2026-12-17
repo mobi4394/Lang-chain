@@ -15,6 +15,6 @@ model = ChatOpenAI()
 
 parser = StrOutputParser()
 
-chain = RunnableSequence(prompt,model,parser)
+chain = RunnableSequence(prompt1,model,parser)
 
 print(chain.invoke({'topic':'Ai'}))
