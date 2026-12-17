@@ -36,3 +36,5 @@ parallel_chain = RunnableParallel({
 
 })
 
+final+chain = RunnableSequence
+
