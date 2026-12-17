@@ -9,4 +9,5 @@ load_dotenv()
 
 passathrough = RunnablePassthrough()
 
-print(passthrough.invoke({'2'}))
+print(passthrough.invoke({'name':'mobeen'}))
+
