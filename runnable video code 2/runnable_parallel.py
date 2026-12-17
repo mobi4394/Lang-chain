@@ -6,3 +6,5 @@ from langchain.schema.runnable import RunnableSequence, RunnableParallel
 
 
 load_dotenv()
+
+prompt
