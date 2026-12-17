@@ -36,5 +36,5 @@ parallel_chain = RunnableParallel({
 
 })
 
-final+chain = RunnableSequence(joke_gen_chain)
+final+chain = RunnableSequence(joke_gen_chain,parallel_chain)
 
