@@ -28,8 +28,5 @@ prompt2 = PromptTemplate(
     input_variables=["text"],
 )
 
-chain = RunnableSequence(prompt1, model, parser, prompt2, model, parser)
-
-print(chain.invoke({"topic": "AI"}))
-
+joke_gen_chain = RunnableSequence(prompt1,model,parser) 
 
