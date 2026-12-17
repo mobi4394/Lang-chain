@@ -7,7 +7,5 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 
 load_dotenv()
 
-passathrough = RunnablePassthrough()
 
-print(passthrough.invoke({'name':'mobeen'}))
 
