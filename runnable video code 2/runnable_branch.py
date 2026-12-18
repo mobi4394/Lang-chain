@@ -4,6 +4,7 @@ from langchain_core.runnables import RunnableSequence,RunnableLambda,RunnablePas
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.output_parsers import StrOutputParser
 
+
 load_dotenv()
 
 prompt1 = PromptTemplate(
