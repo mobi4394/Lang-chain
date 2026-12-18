@@ -30,5 +30,5 @@ branch_chain = RunnableBranch(
 
 final_chain = RunnableSequence(report_gen_chain, branch_chain)
 
-final_chain.invoke({'topic':'Russia vs ukraine'})
+print(final_chain.invoke({'topic':'Russia vs ukraine'}))
 
