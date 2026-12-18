@@ -10,5 +10,7 @@ prompt1 = PromptTemplate(
     input_variables=['topic']
 )
 prompt2 = PromptTemplate(
-    template = "Summarize the following"
+    template = "Summarize the following text \n {text}",
+    
+
 )
