@@ -15,3 +15,5 @@ prompt2 = PromptTemplate(
 )
 
 model = ChatGoogleGenerativeAI()
+
+parser = StrOutputParser()
