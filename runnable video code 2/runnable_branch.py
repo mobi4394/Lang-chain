@@ -6,5 +6,6 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 load_dotenv()
 
 prompt1 = PromptTemplate(
+    template = "write a detailed report on {topic}",
     
 )
