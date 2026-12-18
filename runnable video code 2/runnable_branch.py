@@ -21,5 +21,5 @@ parser = StrOutputParser()
 report_gen_chain = RunnableSequence(prompt1,model,parser)
 
 branch_chain = RunnableBranch(
-    
+    (),
 )
