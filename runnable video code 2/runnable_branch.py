@@ -28,5 +28,5 @@ branch_chain = RunnableBranch(
     RunnablePassthrough()
 )
 
-final_chain = RunnableSequence
+final_chain = RunnableSequence(report_gen_chain)
 
