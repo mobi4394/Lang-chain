@@ -35,4 +35,4 @@ final_chain = RunnableSequence(joke_gen_chain)
 
 result = final_chain.invoke({'topic':'AI'})
 
-final_result = """{} \n word count""".format(result['joke'],result)
+final_result = """{} \n word count""".format(result['joke'],result['word_count'])
