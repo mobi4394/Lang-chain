@@ -14,7 +14,7 @@ if not api_key or api_key == "your_gemini_api_key_here":
         "(get one from https://aistudio.google.com/apikey)."
     )
 
-prompt1 = PromptTemplate(
+prompt = PromptTemplate(
     template="Write a joke about {topic}",
     input_variables=["topic"],
 )
