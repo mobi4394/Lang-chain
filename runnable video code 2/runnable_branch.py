@@ -9,3 +9,6 @@ prompt1 = PromptTemplate(
     template = "write a detailed report on {topic}",
     input_variables=['topic']
 )
+prompt2 = PromptTemplate(
+    template = "Summarize the following"
+)
