@@ -33,4 +33,6 @@ joke_gen_chain = RunnableParallel({
 
 final_chain = RunnableSequence(joke_gen_chain)
 
-print(final_chain.invoke({'topic':}))
+print(final_chain.invoke({'topic':'AI'}))
+
+final_result = """{} \n word count"""
