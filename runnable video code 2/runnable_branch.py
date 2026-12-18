@@ -18,7 +18,8 @@ prompt2 = PromptTemplate(
 )
 
 
-model = ChatGoogleGenerativeAI()
+
+model = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", api_key=api_key)
 
 parser = StrOutputParser()
 
