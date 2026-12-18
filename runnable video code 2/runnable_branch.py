@@ -7,5 +7,5 @@ load_dotenv()
 
 prompt1 = PromptTemplate(
     template = "write a detailed report on {topic}",
-    
+    input_variables=['topic']
 )
