@@ -23,4 +23,7 @@ model = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", api_key=api_key)
 
 parser = StrOutputParser()
 
-joke_gen_chain = RunnableParallel
+joke_gen_chain = RunnableParallel({
+    'joke': RunnablePassthrough(),
+    'word_count': RunnableLambda()
+})
