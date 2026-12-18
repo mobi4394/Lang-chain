@@ -1,3 +1,4 @@
+import os
 from langchain_core.prompts import PromptTemplate
 from dotenv import load_dotenv
 from langchain_core.runnables import RunnableSequence,RunnableLambda,RunnablePassthrough,RunnableParallel,RunnableBranch
