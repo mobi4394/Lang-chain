@@ -17,3 +17,5 @@ prompt2 = PromptTemplate(
 model = ChatGoogleGenerativeAI()
 
 parser = StrOutputParser()
+
+report_gen_chain = RunnableSequence
