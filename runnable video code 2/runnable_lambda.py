@@ -28,5 +28,5 @@ parser = StrOutputParser()
 
 joke_gen_chain = RunnableParallel({
     'joke': RunnablePassthrough(),
-    'word_count': RunnableLambda()
+    'word_count': RunnableLambda(word_count)
 })
