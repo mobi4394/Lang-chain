@@ -28,5 +28,7 @@ branch_chain = RunnableBranch(
     RunnablePassthrough()
 )
 
-final_chain = RunnableSequence(report_gen_chain)
+final_chain = RunnableSequence(report_gen_chain, branch_chain)
+
+final_chain.invoke({'topic':'Russia vs ukraine'})
 
