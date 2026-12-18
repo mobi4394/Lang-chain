@@ -30,7 +30,7 @@ model = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", api_key=api_key)
 
 parser = StrOutputParser()
 
-report_gen_chain = RunnableSequence(prompt1,model,parser)
+report_gen_chain = RunnableSequence prompt1 | model |parser
 
 branch_chain = RunnableBranch(
     (lambda x: len(x.split()>500), RunnableSequence(prompt2,model,parser)),
