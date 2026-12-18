@@ -24,6 +24,6 @@ parser = StrOutputParser()
 report_gen_chain = RunnableSequence(prompt1,model,parser)
 
 branch_chain = RunnableBranch(
-    (Lambda x: len(x.split()>500), runnable),
+    (lambda x: len(x.split()>500), runnable),
     default 
 )
