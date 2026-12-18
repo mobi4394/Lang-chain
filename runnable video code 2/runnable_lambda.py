@@ -7,6 +7,9 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 
 load_dotenv()
 
+def word_count(text):
+    return len(text.split())
+
 api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
 if not api_key or api_key == "your_gemini_api_key_here":
     raise ValueError(
