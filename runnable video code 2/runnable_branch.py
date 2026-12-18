@@ -8,6 +8,13 @@ from langchain_core.output_parsers import StrOutputParser
 
 load_dotenv()
 
+api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+if not api_key or api_key == "your_gemini_api_key_here":
+    raise ValueError(
+        "Missing Gemini API key. Add GOOGLE_API_KEY=<your-key> to .env "
+        "(get one from https://aistudio.google.com/apikey)."
+    )
+
 prompt1 = PromptTemplate(
     template = "write a detailed report on {topic}",
     input_variables=['topic']
