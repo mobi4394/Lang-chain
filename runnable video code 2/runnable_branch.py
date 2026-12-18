@@ -11,6 +11,6 @@ prompt1 = PromptTemplate(
 )
 prompt2 = PromptTemplate(
     template = "Summarize the following text \n {text}",
-    
+    input_variables=text
 
 )
