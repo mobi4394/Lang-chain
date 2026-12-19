@@ -4,3 +4,5 @@ loader = PyPDFLoader("MAD_Solved_Paper.")
 docs = loader.load()
 
 print(docs)
+print(len(docs))
+print(docs[0].page_content)
