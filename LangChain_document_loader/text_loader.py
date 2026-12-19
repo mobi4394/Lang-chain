@@ -5,3 +5,5 @@ loader = TextLoader('cricket.txt',encoding='utf-8')
 docs = loader.load()
 
 print(type(docs))
+
+print(doc[0])
