@@ -6,4 +6,4 @@ docs = loader.load()
 
 print(type(docs))
 
-print(doc[0])
+print(docs[0])
