@@ -1,6 +1,6 @@
 from langchain_community.document_loaders import PyPDFLoader
 
-loader = PyPDFLoader("document.pdf")
+loader = PyPDFLoader("MAD_Solved_Paper.")
 docs = loader.load()
 
 print(docs)
