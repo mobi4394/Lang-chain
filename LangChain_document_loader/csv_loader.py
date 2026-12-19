@@ -4,4 +4,5 @@ loader = CSVLoader(file_path='student_project_data.csv')
 
 docs = loader.load()
 
-print(docs)
+print(len(docs))
+
