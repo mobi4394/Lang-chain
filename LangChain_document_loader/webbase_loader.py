@@ -20,7 +20,7 @@ model = GoogleGenerativeAI()
 
 prompt = PromptTemplate(
     template = 'Anser the following Question- \n {Question} from the following {text}',
-    input_variables = ['poem']
+    input_variables = ['question','text']
 )
 
 url = 'https://en.wikipedia.org/wiki/Main_Page'
