@@ -19,7 +19,7 @@ if not api_key or api_key == "your_gemini_api_key_here":
 model = GoogleGenerativeAI()
 
 prompt = PromptTemplate(
-    template = 'write a summary for the following poem - \n {poem}',
+    template = '- \n {poem}',
     input_variables = ['poem']
 )
 
