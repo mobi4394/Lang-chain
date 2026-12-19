@@ -33,5 +33,5 @@ docs = loader.load()
 
 chain = prompt | model | parser 
 
-chain.invoke({'question':'describe the bird in this page','text':'docs[0].page_content'})
+chain.invoke({'question':'describe the bird in this page','text':docs[0].page_content})
 
