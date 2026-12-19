@@ -24,4 +24,7 @@ print(docs[0])
 print(docs[0].pagecontent)
 print(docs[0].metadata)
 
+chain = prompt | model | parser
+
+
 
