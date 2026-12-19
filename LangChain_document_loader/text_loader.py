@@ -12,6 +12,8 @@ prompt = PromptTemplate(
     input_variables = ['poem']
 )
 
+parser = StrOutputParser()
+
 
 loader = TextLoader('cricket.txt',encoding='utf-8')
 
