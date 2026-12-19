@@ -4,4 +4,4 @@ loader = TextLoader('cricket.txt',encoding='utf-8')
 
 docs = loader.load()
 
-print(docs)
+print(type(docs))
