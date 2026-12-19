@@ -15,7 +15,7 @@ if not api_key or api_key == "your_gemini_api_key_here":
     )
 
 
-model = GoogleGenerativeAI(model="gemini-2.5-flash", google_api_key=api_key)
+model = GoogleGenerativeAI(model="gemini-3.5-flash-lite", google_api_key=api_key)
 
 prompt = PromptTemplate(
     template='Answer the following question:\n{question}\nfrom the following text:\n{text}',
