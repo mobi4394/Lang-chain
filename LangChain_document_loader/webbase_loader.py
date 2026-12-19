@@ -23,6 +23,8 @@ prompt = PromptTemplate(
     input_variables = ['question','text']
 )
 
+parser = StrOutputParser()
+
 url = 'https://en.wikipedia.org/wiki/Main_Page'
 
 loader = WebBaseLoader(url)
