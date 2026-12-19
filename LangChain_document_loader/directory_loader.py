@@ -7,6 +7,7 @@ loader = DirectoryLoader(
 )
 
 docs = loader.load()
+# docs = loader.lazy_load()
 
 print(len(docs))
 print(docs[12].page_content)
