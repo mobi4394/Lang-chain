@@ -9,4 +9,6 @@ print(type(docs))
 print(docs[0])
 
 print(docs[0].pagecontent)
-print(docs.)
+print(docs[0].metadata)
+
+
