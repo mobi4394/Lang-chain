@@ -28,5 +28,7 @@ print(docs[0].metadata)
 
 chain = prompt | model | parser
 
+print(chain.invoke({'poem':docs[0].page_content}))
+
 
 
