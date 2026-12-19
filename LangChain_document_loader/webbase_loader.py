@@ -5,5 +5,9 @@ url = 'https://en.wikipedia.org/wiki/Main_Page'
 
 loader = WebBaseLoader(url)
 
+docs = loader.load()
+
+print(len(docs))
+
 
 
