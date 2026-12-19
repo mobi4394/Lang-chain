@@ -1,5 +1,9 @@
 from langchain_community.document_loaders import DirectoryLoader
 
-loader = DirectoryLoader()
+loader = DirectoryLoader(
+    path='books',
+    glob = '*.pdf',
+    
+)
 
 
