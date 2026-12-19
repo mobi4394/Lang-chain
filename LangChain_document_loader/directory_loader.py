@@ -9,5 +9,7 @@ loader = DirectoryLoader(
 docs = loader.load()
 
 print(len(docs))
+print(docs[12])
+
 
 
