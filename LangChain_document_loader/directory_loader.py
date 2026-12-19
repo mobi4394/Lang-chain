@@ -8,4 +8,5 @@ loader = DirectoryLoader(
 
 docs = loader.load()
 
+print(len(load))
 
