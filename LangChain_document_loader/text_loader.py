@@ -8,7 +8,8 @@ from dotenv import  load_dotenv
 model = GoogleGenerativeAI()
 
 prompt = PromptTemplate(
-    template = 'write a poem for '
+    template = 'write a summary for the following poem - \n {poem}',
+    
 )
 
 
