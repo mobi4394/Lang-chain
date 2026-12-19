@@ -1,3 +1,4 @@
+import os
 from sqlalchemy.dialects.mysql.mariadb import loader
 from langchain_community.document_loaders import WebBaseLoader
 from langchain_google_genai import GoogleGenerativeAI
