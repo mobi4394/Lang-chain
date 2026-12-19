@@ -29,7 +29,7 @@ loader = WebBaseLoader(url)
 
 docs = loader.load()
 
-
+chain = prompt | model | parser 
 
 
 
