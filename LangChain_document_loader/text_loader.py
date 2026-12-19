@@ -7,6 +7,10 @@ from dotenv import  load_dotenv
 
 model = GoogleGenerativeAI()
 
+prompt = PromptTemplate(
+    
+)
+
 
 loader = TextLoader('cricket.txt',encoding='utf-8')
 
