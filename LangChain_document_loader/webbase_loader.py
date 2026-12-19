@@ -1,5 +1,4 @@
 import os
-from sqlalchemy.dialects.mysql.mariadb import loader
 from langchain_community.document_loaders import WebBaseLoader
 from langchain_google_genai import GoogleGenerativeAI
 from langchain_core.output_parsers import StrOutputParser
@@ -16,11 +15,11 @@ if not api_key or api_key == "your_gemini_api_key_here":
     )
 
 
-model = GoogleGenerativeAI()
+model = GoogleGenerativeAI(model="gemini-2.5-flash", google_api_key=api_key)
 
 prompt = PromptTemplate(
-    template = 'Anser the following Question- \n {Question} from the following {text}',
-    input_variables = ['question','text']
+    template='Answer the following question:\n{question}\nfrom the following text:\n{text}',
+    input_variables=['question', 'text']
 )
 
 parser = StrOutputParser()
@@ -33,5 +32,5 @@ docs = loader.load()
 
 chain = prompt | model | parser 
 
-chain.invoke({'question':'describe the bird in this page','text':docs[0].page_content})
+print(chain.invoke({'question': 'describe the bird in this page', 'text': docs[0].page_content}))
 
