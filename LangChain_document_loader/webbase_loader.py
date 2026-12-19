@@ -33,5 +33,5 @@ docs = loader.load()
 
 chain = prompt | model | parser 
 
-chain.invoke({'question':})
+chain.invoke({'question':'d'})
 
