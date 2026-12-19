@@ -9,7 +9,7 @@ model = GoogleGenerativeAI()
 
 prompt = PromptTemplate(
     template = 'write a summary for the following poem - \n {poem}',
-    
+    input_variables = ['poem']
 )
 
 
