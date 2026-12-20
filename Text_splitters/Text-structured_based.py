@@ -21,5 +21,5 @@ text = """ Education plays an important role in shaping a person's future. It pr
 
 splliter = RecursiveCharacterTextSplitter(
     chunk_size = 300,
-    
+    chunk_overlap = 0,
 )
