@@ -11,5 +11,5 @@ splitter = CharacterTextSplitter(
     seperator=''
 )
 
-result = splitter.split_text()
+result = splitter.split_documents(docs)
 print(result)
