@@ -1,4 +1,4 @@
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain.text_splitter import RecursiveCharacterTextSplitter,language
 
 text = """AI is transforming the world.
 It has applications in healthcare, finance, and education.
