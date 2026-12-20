@@ -8,4 +8,5 @@ splitter = CharacterTextSplitter(
     seperator=''
 )
 
-splitter
+result = splitter.split_text()
+print(result)
