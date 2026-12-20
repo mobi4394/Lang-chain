@@ -18,7 +18,7 @@ print("Keep learning and keep growing!")
 """
 
 
-spliter = RecursiveCharacterTextSplitter(
+spliter = RecursiveCharacterTextSplitter.from_language(
     chunk_size=50,
     chunk_overlap=10,
 )
