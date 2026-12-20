@@ -25,3 +25,6 @@ splliter = RecursiveCharacterTextSplitter(
 )
 
 chunks = splitter.split_text(text)
+
+print(chunks)
+print(len(chunks))
