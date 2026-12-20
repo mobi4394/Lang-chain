@@ -11,5 +11,5 @@ splitter = CharacterTextSplitter(
     seperator=''
 )
 
-result = splitter.split_text(text)
+result = splitter.split_text()
 print(result)
