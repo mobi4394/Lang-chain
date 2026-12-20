@@ -1,5 +1,5 @@
 from langchain_text_splitters import CharacterTextSplitter
-from langchain_
+from langchain import __loader__
 
 loader = 
 
