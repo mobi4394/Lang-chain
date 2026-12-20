@@ -19,7 +19,7 @@ print("Keep learning and keep growing!")
 
 
 spliter = RecursiveCharacterTextSplitter.from_language(
-    language=Language.python
+    language=Language.python,
     chunk_size=50,
     chunk_overlap=10,
 )
