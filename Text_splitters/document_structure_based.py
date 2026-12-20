@@ -1,1 +1,1 @@
-from langchain.text
+from langchain.langchain_text_splitters
