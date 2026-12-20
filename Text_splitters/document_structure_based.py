@@ -1,1 +1,1 @@
-from langchain.langchain_text_splitters
+from langchain.langchain_text_splitters import RecursiveCharacterTextSplitter
