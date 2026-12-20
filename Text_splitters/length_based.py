@@ -7,3 +7,5 @@ splitter = CharacterTextSplitter(
     chunk_overlap = 0,
     seperator=''
 )
+
+splitter
