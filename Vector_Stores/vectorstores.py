@@ -92,4 +92,15 @@ vector_store.similarity_search(
  Document(metadata={'team': 'Chennai Super Kings'}, page_content='Ravindra Jadeja is a dynamic all-rounder who contributes with both bat and ball. Representing Chennai Super Kings, his quick fielding and match-winning performances make him a key player.')]
 
 
- 
+ # search with similarity score
+vector_store.similarity_search_with_score(
+    query='Who among these are a bowler?',
+    k=2
+)
+
+[(Document(metadata={'team': 'Mumbai Indians'}, page_content='Jasprit Bumrah is considered one of the best fast bowlers in T20 cricket. Playing for Mumbai Indians, he is known for his yorkers and death-over expertise.'),
+  0.35445845127105713),
+ (Document(metadata={'team': 'Chennai Super Kings'}, page_content='Ravindra Jadeja is a dynamic all-rounder who contributes with both bat and ball. Representing Chennai Super Kings, his quick fielding and match-winning performances make him a key player.'),
+  0.4085893929004669)]
+
+  
