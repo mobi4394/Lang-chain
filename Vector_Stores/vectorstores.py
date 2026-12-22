@@ -36,3 +36,12 @@ vector_store = Chroma(
     collection_name='sample'
 )
 
+vector_store.add_documents(docs)
+
+['09a39dc6-3ba6-4ea7-927e-fdda591da5e4',
+ '8b561bf2-72ce-4295-8097-27e6f3bcd582',
+ 'aa800a1a-4b4f-4e58-8fce-ae2279eb385b',
+ 'eb519603-4222-46d5-a596-11797a4d39b6',
+ '1182b187-1e5b-4e2d-a076-0119742940cc']
+
+ 
