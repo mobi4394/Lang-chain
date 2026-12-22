@@ -44,4 +44,6 @@ vector_store.add_documents(docs)
  'eb519603-4222-46d5-a596-11797a4d39b6',
  '1182b187-1e5b-4e2d-a076-0119742940cc']
 
- 
+ # view documents
+vector_store.get(include=['embeddings','documents', 'metadatas'])
+
