@@ -164,6 +164,3 @@ vector_store.delete(ids=['09a39dc6-3ba6-4ea7-927e-fdda591da5e4'])
 # view documents
 vector_store.get(include=['embeddings','documents', 'metadatas'])
 
-
-# view documents
-vector_store.get(include=['embeddings','documents', 'metadatas'])
