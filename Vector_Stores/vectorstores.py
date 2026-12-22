@@ -28,3 +28,11 @@ doc5 = Document(
 
 
 
+docs = [doc1, doc2, doc3, doc4, doc5]
+
+vector_store = Chroma(
+    embedding_function=OpenAIEmbeddings(),
+    persist_directory='my_chroma_db',
+    collection_name='sample'
+)
+
