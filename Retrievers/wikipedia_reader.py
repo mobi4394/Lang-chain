@@ -1,1 +1,2 @@
-from langchain_community.retrievers
+from langchain_community.retrievers import WikipediaRetriever
+
