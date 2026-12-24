@@ -34,3 +34,9 @@ vectorstore = Chroma.from_documents(
     collection_name="my_collection"
 )
 
+# Step 4: Convert vectorstore into a retriever
+retriever = vectorstore.as_retriever(search_kwargs={"k": 2})
+
+query = "What is Chroma used for?"
+results = retriever.invoke(query)
+
