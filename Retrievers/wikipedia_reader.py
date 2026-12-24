@@ -123,3 +123,14 @@ query = "How to improve energy levels and maintain balance?"
 similarity_results = similarity_retriever.invoke(query)
 multiquery_results= multiquery_retriever.invoke(query)
 
+for i, doc in enumerate(similarity_results):
+    print(f"\n--- Result {i+1} ---")
+    print(doc.page_content)
+
+print("*"*150)
+
+for i, doc in enumerate(multiquery_results):
+    print(f"\n--- Result {i+1} ---")
+    print(doc.page_content)
+
+    
