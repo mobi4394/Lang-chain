@@ -44,4 +44,7 @@ for i, doc in enumerate(results):
     print(f"\n--- Result {i+1} ---")
     print(doc.page_content)
 
-    
+for i, doc in enumerate(results):
+print(f"\n--- Result {i+1} ---")
+print(doc.page_content)
+
