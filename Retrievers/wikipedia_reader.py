@@ -102,3 +102,24 @@ all_docs = [
     Document(page_content="Black holes bend spacetime and store immense gravitational energy.", metadata={"source": "I5"}),
 ]
 
+# Initialize OpenAI embeddings
+embedding_model = OpenAIEmbeddings()
+
+# Create FAISS vector store
+vectorstore = FAISS.from_documents(documents=all_docs, embedding=embedding_model)
+
+# Create retrievers
+similarity_retriever = vectorstore.as_retriever(search_type="similarity", search_kwargs={"k": 5})
+
+multiquery_retriever = MultiQueryRetriever.from_llm(
+    retriever=vectorstore.as_retriever(search_kwargs={"k": 5}),
+    llm=ChatOpenAI(model="gpt-3.5-turbo")
+)
+
+# Query
+query = "How to improve energy levels and maintain balance?"
+
+# Retrieve results
+similarity_results = similarity_retriever.invoke(query)
+multiquery_results= multiquery_retriever.invoke(query)
+
