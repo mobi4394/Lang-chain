@@ -165,3 +165,18 @@ docs = [
     ), metadata={"source": "Doc4"})
 ]
 
+# Create a FAISS vector store from the documents
+embedding_model = OpenAIEmbeddings()
+vectorstore = FAISS.from_documents(docs, embedding_model)
+
+base_retriever = vectorstore.as_retriever(search_kwargs={"k": 5})
+
+# Set up the compressor using an LLM
+llm = ChatOpenAI(model="gpt-3.5-turbo")
+compressor = LLMChainExtractor.from_llm(llm)
+
+# Create the contextual compression retriever
+compression_retriever = ContextualCompressionRetriever(
+    base_retriever=base_retriever,
+    base_compressor=compressor
+)
