@@ -180,3 +180,11 @@ compression_retriever = ContextualCompressionRetriever(
     base_retriever=base_retriever,
     base_compressor=compressor
 )
+
+# Query the retriever
+query = "What is photosynthesis?"
+compressed_results = compression_retriever.invoke(query)
+
+for i, doc in enumerate(compressed_results):
+    print(f"\n--- Result {i+1} ---")
+    print(doc.page_content)
