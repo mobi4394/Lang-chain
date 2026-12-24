@@ -133,4 +133,9 @@ for i, doc in enumerate(multiquery_results):
     print(f"\n--- Result {i+1} ---")
     print(doc.page_content)
 
-    
+from langchain_community.vectorstores import FAISS
+from langchain_openai import OpenAIEmbeddings, ChatOpenAI
+from langchain.retrievers.contextual_compression import ContextualCompressionRetriever
+from langchain.retrievers.document_compressors import LLMChainExtractor
+from langchain_core.documents import Document
+
