@@ -1,19 +1,22 @@
 from langchain_community.retrievers import WikipediaRetriever
-from langchain_community.vectorstores import Chroma
-from langchain_openai import OpenAIEmbeddings
+from langchain_community.vectorstores import Chroma, FAISS
+from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from langchain_core.documents import Document
+from langchain_classic.retrievers.multi_query import MultiQueryRetriever
+from langchain_classic.retrievers.contextual_compression import ContextualCompressionRetriever
+from langchain_classic.retrievers.document_compressors import LLMChainExtractor
 
-Retriever = WikipediaRetriever(top_k_results=2, lang='en')
+wiki_retriever = WikipediaRetriever(top_k_results=2, lang='en')
 
-query = "Geopolitical history of india and pakistan from the perspective of chin"
+query = "Geopolitical history of India and Pakistan from the perspective of China"
 
-docs = Retriever.invoke(query)
+docs = wiki_retriever.invoke(query)
 
 
 # Print retrieved content
 for i, doc in enumerate(docs):
     print(f"\n--- Result {i+1} ---")
-    print(f"Content:\n{doc.page_content}...")  # truncate for display
+    print(f"Content:\n{doc.page_content[:500]}...")  # truncate for display
 
 
 # Step 1: Your source documents
@@ -44,10 +47,6 @@ for i, doc in enumerate(results):
     print(f"\n--- Result {i+1} ---")
     print(doc.page_content)
 
-for i, doc in enumerate(results):
-print(f"\n--- Result {i+1} ---")
-print(doc.page_content)
-
 # Sample documents
 docs = [
     Document(page_content="LangChain makes it easy to work with LLMs."),
@@ -57,11 +56,6 @@ docs = [
     Document(page_content="MMR helps you get diverse results when doing similarity search."),
     Document(page_content="LangChain supports Chroma, FAISS, Pinecone, and more."),
 ]
-
-from langchain_community.vectorstores import FAISS
-
-# Initialize OpenAI embeddings
-embedding_model = OpenAIEmbeddings()
 
 # Step 2: Create the FAISS vector store from documents
 vectorstore = FAISS.from_documents(
@@ -82,12 +76,6 @@ for i, doc in enumerate(results):
     print(f"\n--- Result {i+1} ---")
     print(doc.page_content)
 
-from langchain_community.vectorstores import FAISS
-from langchain_openai import OpenAIEmbeddings
-from langchain_core.documents import Document
-from langchain_openai import ChatOpenAI
-from langchain.retrievers.multi_query import MultiQueryRetriever
-
 # Relevant health & wellness documents
 all_docs = [
     Document(page_content="Regular walking boosts heart health and can reduce symptoms of depression.", metadata={"source": "H1"}),
@@ -101,9 +89,6 @@ all_docs = [
     Document(page_content="The 2022 FIFA World Cup was held in Qatar and drew global energy and excitement.", metadata={"source": "I4"}),
     Document(page_content="Black holes bend spacetime and store immense gravitational energy.", metadata={"source": "I5"}),
 ]
-
-# Initialize OpenAI embeddings
-embedding_model = OpenAIEmbeddings()
 
 # Create FAISS vector store
 vectorstore = FAISS.from_documents(documents=all_docs, embedding=embedding_model)
@@ -133,12 +118,6 @@ for i, doc in enumerate(multiquery_results):
     print(f"\n--- Result {i+1} ---")
     print(doc.page_content)
 
-from langchain_community.vectorstores import FAISS
-from langchain_openai import OpenAIEmbeddings, ChatOpenAI
-from langchain.retrievers.contextual_compression import ContextualCompressionRetriever
-from langchain.retrievers.document_compressors import LLMChainExtractor
-from langchain_core.documents import Document
-
 # Recreate the document objects from the previous data
 docs = [
     Document(page_content=(
@@ -166,7 +145,6 @@ docs = [
 ]
 
 # Create a FAISS vector store from the documents
-embedding_model = OpenAIEmbeddings()
 vectorstore = FAISS.from_documents(docs, embedding_model)
 
 base_retriever = vectorstore.as_retriever(search_kwargs={"k": 5})
