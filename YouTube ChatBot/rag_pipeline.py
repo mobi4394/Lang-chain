@@ -135,7 +135,11 @@ def fetch_transcript(
                 raise
 
     try:
-        from youtube_transcript_api import TranscriptsDisabled, YouTubeTranscriptApi
+        from youtube_transcript_api import (
+            NoTranscriptFound,
+            TranscriptsDisabled,
+            YouTubeTranscriptApi,
+        )
     except ImportError as exc:
         raise RuntimeError(
             "YouTube Data API v3 only allows captions().download() for videos you own "
@@ -151,7 +155,14 @@ def fetch_transcript(
             return " ".join(chunk["text"] for chunk in transcript_list)
 
         api = YouTubeTranscriptApi()
-        fetched = api.fetch(video_id, languages=lang_list)
+        try:
+            fetched = api.fetch(video_id, languages=lang_list)
+        except NoTranscriptFound:
+            transcript_list = api.list(video_id)
+            available = next(iter(transcript_list), None)
+            if available is None:
+                raise
+            fetched = available.fetch()
         return " ".join(snippet.text for snippet in fetched)
     except TranscriptsDisabled as exc:
         raise RuntimeError(
