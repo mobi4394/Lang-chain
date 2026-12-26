@@ -1,5 +1,6 @@
 import os
 import re
+import time
 from typing import Any, Iterable
 
 from googleapiclient.discovery import build
@@ -173,15 +174,41 @@ def build_vector_store(
     chunk_size: int = 1000,
     chunk_overlap: int = 200,
     embedding_model: str = "models/gemini-embedding-001",
+    batch_size: int = 40,
 ) -> FAISS:
-    """Split text into chunks and index them in a FAISS vector store."""
+    """Split text into chunks and index them in a FAISS vector store with rate-limit handling."""
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap,
     )
     chunks = splitter.create_documents([document_text])
     embeddings = GoogleGenerativeAIEmbeddings(model=embedding_model)
-    return FAISS.from_documents(chunks, embeddings)
+
+    vector_store: FAISS | None = None
+    for i in range(0, len(chunks), batch_size):
+        batch = chunks[i : i + batch_size]
+        for attempt in range(4):
+            try:
+                if vector_store is None:
+                    vector_store = FAISS.from_documents(batch, embeddings)
+                else:
+                    vector_store.add_documents(batch)
+                break
+            except Exception as exc:
+                if "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
+                    wait_seconds = 62
+                    print(
+                        f"Embedding rate limit hit (chunk {i + 1}/{len(chunks)}). "
+                        f"Waiting {wait_seconds}s before retrying..."
+                    )
+                    time.sleep(wait_seconds)
+                else:
+                    raise
+        else:
+            raise RuntimeError("Exceeded retry attempts due to embedding rate limits.")
+
+    assert vector_store is not None
+    return vector_store
 
 
 def format_docs(retrieved_docs) -> str:
