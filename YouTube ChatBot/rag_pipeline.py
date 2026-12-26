@@ -10,7 +10,7 @@ from langchain_core.runnables import (
     RunnableParallel,
     RunnablePassthrough,
 )
-from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from youtube_transcript_api import TranscriptsDisabled, YouTubeTranscriptApi
 
@@ -63,7 +63,7 @@ def build_vector_store(
     transcript: str,
     chunk_size: int = 1000,
     chunk_overlap: int = 200,
-    embedding_model: str = "text-embedding-3-small",
+    embedding_model: str = "models/gemini-embedding-001",
 ) -> FAISS:
     """Split transcript text into chunks and index them in a FAISS vector store."""
     splitter = RecursiveCharacterTextSplitter(
@@ -71,7 +71,7 @@ def build_vector_store(
         chunk_overlap=chunk_overlap,
     )
     chunks = splitter.create_documents([transcript])
-    embeddings = OpenAIEmbeddings(model=embedding_model)
+    embeddings = GoogleGenerativeAIEmbeddings(model=embedding_model)
     return FAISS.from_documents(chunks, embeddings)
 
 
@@ -83,7 +83,7 @@ def format_docs(retrieved_docs) -> str:
 def build_rag_chain(
     vector_store: FAISS,
     k: int = 4,
-    chat_model: str = "gpt-4o-mini",
+    chat_model: str = "gemini-2.5-flash",
     temperature: float = 0.2,
 ) -> Runnable:
     """Build the LCEL RAG chain for answering questions from the transcript."""
@@ -95,7 +95,7 @@ def build_rag_chain(
         template=PROMPT_TEMPLATE,
         input_variables=["context", "question"],
     )
-    llm = ChatOpenAI(model=chat_model, temperature=temperature)
+    llm = ChatGoogleGenerativeAI(model=chat_model, temperature=temperature)
     parser = StrOutputParser()
 
     parallel_chain = RunnableParallel(

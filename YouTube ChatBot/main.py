@@ -14,9 +14,12 @@ from rag_pipeline import (
 def main() -> int:
     load_dotenv()
 
-    if not os.getenv("OPENAI_API_KEY"):
+    if not os.getenv("GOOGLE_API_KEY") and os.getenv("GEMINI_API_KEY"):
+        os.environ["GOOGLE_API_KEY"] = os.environ["GEMINI_API_KEY"]
+
+    if not os.getenv("GOOGLE_API_KEY"):
         print(
-            "Error: OPENAI_API_KEY is not set. "
+            "Error: GOOGLE_API_KEY is not set. "
             "Create a .env file from .env.example or set the environment variable."
         )
         return 1
