@@ -6,8 +6,10 @@ from dotenv import load_dotenv
 from rag_pipeline import (
     build_rag_chain,
     build_vector_store,
+    build_video_document,
     extract_video_id,
     fetch_transcript,
+    fetch_video_metadata,
 )
 
 
@@ -24,6 +26,12 @@ def main() -> int:
         )
         return 1
 
+    if not os.getenv("YOUTUBE_API_KEY"):
+        print(
+            "Note: YOUTUBE_API_KEY is not set; falling back to GOOGLE_API_KEY "
+            "for YouTube Data API v3."
+        )
+
     url_or_id = input("Enter a YouTube URL or video ID: ").strip()
     if not url_or_id:
         print("Error: No YouTube URL or video ID provided.")
@@ -31,10 +39,14 @@ def main() -> int:
 
     try:
         video_id = extract_video_id(url_or_id)
-        print(f"Fetching transcript for video ID: {video_id}...")
-        transcript = fetch_transcript(video_id)
+        print(f"Fetching video metadata via YouTube Data API v3 for: {video_id}...")
+        metadata = fetch_video_metadata(video_id)
+        print(f"Title: {metadata['title']} ({metadata['channel']})")
+        print("Fetching transcript...")
+        transcript = fetch_transcript(video_id, metadata=metadata)
+        document_text = build_video_document(metadata, transcript)
         print("Building FAISS vector store...")
-        vector_store = build_vector_store(transcript)
+        vector_store = build_vector_store(document_text)
         chain = build_rag_chain(vector_store)
     except Exception as exc:
         print(f"Setup failed: {exc}")

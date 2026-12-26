@@ -1,6 +1,9 @@
+import os
 import re
-from typing import Iterable
+from typing import Any, Iterable
 
+from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
 from langchain_community.vectorstores import FAISS
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import PromptTemplate
@@ -12,12 +15,11 @@ from langchain_core.runnables import (
 )
 from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from youtube_transcript_api import TranscriptsDisabled, YouTubeTranscriptApi
 
 
 PROMPT_TEMPLATE = """
 You are a helpful assistant.
-Answer ONLY from the provided transcript context.
+Answer ONLY from the provided video metadata and transcript context.
 If the context is insufficient, just say you don't know.
 
 {context}
@@ -39,9 +41,107 @@ def extract_video_id(url_or_id: str) -> str:
     raise ValueError(f"Could not extract a valid YouTube video ID from: {url_or_id}")
 
 
-def fetch_transcript(video_id: str, languages: Iterable[str] = ("en",)) -> str:
-    """Fetch and flatten the YouTube transcript for a video ID."""
+def get_youtube_client(api_key: str | None = None):
+    """Build an official YouTube Data API v3 client using an API key."""
+    key = api_key or os.getenv("YOUTUBE_API_KEY") or os.getenv("GOOGLE_API_KEY")
+    if not key:
+        raise RuntimeError(
+            "YOUTUBE_API_KEY (or GOOGLE_API_KEY) is not set for YouTube Data API v3."
+        )
+    return build("youtube", "v3", developerKey=key)
+
+
+def fetch_video_metadata(video_id: str, api_key: str | None = None) -> dict[str, Any]:
+    """Fetch video title, channel, description, and caption tracks via YouTube Data API v3."""
+    youtube = get_youtube_client(api_key)
+    video_resp = (
+        youtube.videos()
+        .list(part="snippet", id=video_id)
+        .execute()
+    )
+    items = video_resp.get("items", [])
+    if not items:
+        raise RuntimeError(f"Video '{video_id}' not found via YouTube Data API v3.")
+
+    snippet = items[0]["snippet"]
+    captions_resp = (
+        youtube.captions()
+        .list(part="snippet", videoId=video_id)
+        .execute()
+    )
+    caption_tracks = [
+        {
+            "id": item["id"],
+            "language": item["snippet"].get("language"),
+            "name": item["snippet"].get("name"),
+        }
+        for item in captions_resp.get("items", [])
+    ]
+    return {
+        "title": snippet.get("title", ""),
+        "channel": snippet.get("channelTitle", ""),
+        "description": snippet.get("description", ""),
+        "caption_tracks": caption_tracks,
+    }
+
+
+def _strip_srt(srt_text: str) -> str:
+    """Convert SRT subtitle text into plain space-separated text."""
+    lines = []
+    for line in srt_text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.isdigit() or "-->" in stripped:
+            continue
+        lines.append(stripped)
+    return " ".join(lines)
+
+
+def fetch_transcript_via_oauth(
+    caption_id: str,
+    client_secrets_file: str = "client_secrets.json",
+) -> str:
+    """Download a caption track using OAuth 2.0 (required by YouTube Data API v3)."""
+    from google_auth_oauthlib.flow import InstalledAppFlow
+
+    scopes = ["https://www.googleapis.com/auth/youtube.force-ssl"]
+    flow = InstalledAppFlow.from_client_secrets_file(client_secrets_file, scopes)
+    creds = flow.run_local_server(port=0)
+    youtube = build("youtube", "v3", credentials=creds)
+    raw = youtube.captions().download(id=caption_id, tfmt="srt").execute()
+    text = raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else str(raw)
+    return _strip_srt(text)
+
+
+def fetch_transcript(
+    video_id: str,
+    languages: Iterable[str] = ("en",),
+    metadata: dict[str, Any] | None = None,
+    client_secrets_file: str = "client_secrets.json",
+) -> str:
+    """Fetch transcript via YouTube Data API OAuth (if configured) or youtube-transcript-api."""
     lang_list = list(languages)
+
+    if metadata and metadata.get("caption_tracks") and os.path.exists(client_secrets_file):
+        tracks = metadata["caption_tracks"]
+        chosen = next(
+            (t for t in tracks if t.get("language") in lang_list),
+            tracks[0],
+        )
+        try:
+            return fetch_transcript_via_oauth(chosen["id"], client_secrets_file)
+        except HttpError as exc:
+            if exc.resp.status != 403:
+                raise
+
+    try:
+        from youtube_transcript_api import TranscriptsDisabled, YouTubeTranscriptApi
+    except ImportError as exc:
+        raise RuntimeError(
+            "YouTube Data API v3 only allows captions().download() for videos you own "
+            "via OAuth 2.0 (client_secrets.json). For public third-party videos, install "
+            "youtube-transcript-api (`pip install youtube-transcript-api`)."
+        ) from exc
+
     try:
         if hasattr(YouTubeTranscriptApi, "get_transcript"):
             transcript_list = YouTubeTranscriptApi.get_transcript(
@@ -49,7 +149,6 @@ def fetch_transcript(video_id: str, languages: Iterable[str] = ("en",)) -> str:
             )
             return " ".join(chunk["text"] for chunk in transcript_list)
 
-        # Support youtube-transcript-api >= 1.0.0
         api = YouTubeTranscriptApi()
         fetched = api.fetch(video_id, languages=lang_list)
         return " ".join(snippet.text for snippet in fetched)
@@ -59,18 +158,28 @@ def fetch_transcript(video_id: str, languages: Iterable[str] = ("en",)) -> str:
         ) from exc
 
 
+def build_video_document(metadata: dict[str, Any], transcript: str) -> str:
+    """Combine YouTube Data API v3 metadata and transcript into one document."""
+    return (
+        f"Title: {metadata.get('title', '')}\n"
+        f"Channel: {metadata.get('channel', '')}\n"
+        f"Description: {metadata.get('description', '')}\n\n"
+        f"Transcript:\n{transcript}"
+    )
+
+
 def build_vector_store(
-    transcript: str,
+    document_text: str,
     chunk_size: int = 1000,
     chunk_overlap: int = 200,
     embedding_model: str = "models/gemini-embedding-001",
 ) -> FAISS:
-    """Split transcript text into chunks and index them in a FAISS vector store."""
+    """Split text into chunks and index them in a FAISS vector store."""
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap,
     )
-    chunks = splitter.create_documents([transcript])
+    chunks = splitter.create_documents([document_text])
     embeddings = GoogleGenerativeAIEmbeddings(model=embedding_model)
     return FAISS.from_documents(chunks, embeddings)
 
@@ -86,7 +195,7 @@ def build_rag_chain(
     chat_model: str = "gemini-2.5-flash",
     temperature: float = 0.2,
 ) -> Runnable:
-    """Build the LCEL RAG chain for answering questions from the transcript."""
+    """Build the LCEL RAG chain for answering questions from the video."""
     retriever = vector_store.as_retriever(
         search_type="similarity",
         search_kwargs={"k": k},
