@@ -219,7 +219,7 @@ def format_docs(retrieved_docs) -> str:
 def build_rag_chain(
     vector_store: FAISS,
     k: int = 4,
-    chat_model: str = "gemini-2.5-flash",
+    chat_model: str = "gemini-3.5-flash-lite",
     temperature: float = 0.2,
 ) -> Runnable:
     """Build the LCEL RAG chain for answering questions from the video."""
